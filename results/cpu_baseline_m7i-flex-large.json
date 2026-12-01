@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "hardware": {
+    "instance": "m7i-flex.large",
+    "vcpu": 2,
+    "ram_gib": 8,
+    "gpu": null,
+    "region": "eu-central-1",
+    "os": "Ubuntu 24.04"
+  },
+  "server": {
+    "software": "llama.cpp server (ghcr.io/ggml-org/llama.cpp:server)",
+    "build": "b12855-9a278b02b",
+    "model": "unsloth/Qwen3.5-4B-GGUF:Q4_K_M",
+    "context_tokens": 16384,
+    "threads": 2,
+    "thinking": false
+  },
+  "test": "single tool call: get_weather(city) for 'What is the weather in Munich?'",
+  "result": {
+    "finish_reason": "tool_calls",
+    "tool": "get_weather",
+    "arguments": { "city": "Munich" }
+  },
+  "timings": {
+    "prompt_tokens": 270,
+    "prompt_ms": 7659.23,
+    "prompt_tok_per_s": 35.25,
+    "completion_tokens": 28,
+    "completion_ms": 8152.61,
+    "gen_tok_per_s": 3.31,
+    "total_s": 15.81,
+    "cached_tokens": 0
+  },
+  "notes": "Measured by hand with curl, inside the VM. First request, cold prompt cache. Single sample, so order-of-magnitude only. Warm-cache and multi-run numbers still to be recorded with scripts/bench_throughput.py."
+}
